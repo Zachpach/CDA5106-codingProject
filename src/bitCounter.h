@@ -7,8 +7,8 @@
 
 
 enum CounterPredictions {
-    Taken,
     NotTaken,
+    Taken,
 };
 
 

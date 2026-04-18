@@ -80,10 +80,14 @@ uint64 GShare::generateTableIndex(uint64 addr) const {
     // ignore thr first 2 bits as they are always zero
     addr = addr >> 2;
 
-    uint64 first = globalHistory << (m - n);
-    uint64 second = addr & generateBitMask(n);
+    // get n chunk
+    uint64 addrNChunk = addr & generateBitMask(n);
+    uint64 NChunk = addrNChunk ^ globalHistory;
 
-    uint64 tbIndex = first ^ second;
+    // m-n chunk
+    uint64 M_NChunk = addr & (generateBitMask(m-n) << n);
+
+    uint64 tbIndex = M_NChunk | NChunk;
 
     if (tbIndex >= (1 << m)) {
         std::perror("ERROR - INDEX OUT OF BOUND");
@@ -109,6 +113,6 @@ int GShare::getTotalPredictions() const {
 
 void GShare::printTable() {
     for (int i = 0; i < table.size(); ++i) {
-        std::cout << i << ": " << table[i].getValue() << std::endl;
+        std::cout << i << "\t" << table[i].getValue() << std::endl;
     }
 }

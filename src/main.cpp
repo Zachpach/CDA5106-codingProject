@@ -6,6 +6,7 @@
 #include <iostream>
 #include <ostream>
 
+#include "BiModel.h"
 #include "bitCounter.h"
 #include "GShare.h"
 
@@ -15,6 +16,6 @@ int main(int argc, char *argv[]) {
 
 
 
-    GShare branchPredictor(argc, argv);
+    BiModel branchPredictor(argc, argv);
 
 }

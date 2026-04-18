@@ -15,5 +15,4 @@ add_executable(codingProject
         src/BiModel.h
         src/Hybrid.cpp
         src/Hybrid.h
-        src/predictionTable.cpp
-        src/predictionTable.h)
+)

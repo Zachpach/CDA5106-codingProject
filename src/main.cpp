@@ -7,9 +7,14 @@
 #include <ostream>
 
 #include "bitCounter.h"
+#include "GShare.h"
 
 typedef unsigned long long int uint64;
 
 int main(int argc, char *argv[]) {
+
+
+
+    GShare branchPredictor(argc, argv);
 
 }

@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <string>
 
@@ -59,7 +60,8 @@ GShare::GShare(int argc, char *argv[]) {
 
     std::cout << "number of predictions:        " << totalPredictions << std::endl;
     std::cout << "number of mispredictions:     " << missPredictions << std::endl;
-    std::cout << "misprediction rate:       " << missPredictionRate << std::endl;
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "misprediction rate:       " << missPredictionRate << "%" << std::endl;
     std::cout << "FINAL GSHARE CONTENTS" << std::endl;
 
     printTable();

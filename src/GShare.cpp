@@ -12,8 +12,13 @@
 #include <string>
 
 
-GShare::GShare(int argc, char *argv[]) {
-    if (argc < 5) {
+GShare::GShare() {
+    //do nothing
+}
+
+void GShare::startSimulation(int argc, char *argv[]) {
+
+    if (argc <= 4) {
         std::perror("ERROR - NOT ENOUGH ARGUMENTS");
         exit(EXIT_FAILURE);
     }
@@ -102,15 +107,6 @@ uint64 GShare::generateTableIndex(uint64 addr) const {
 void GShare::generateTable(int indexBits) {
     int size = 1 << indexBits;
     table = std::vector<bitCounter>(size, bitCounter(3));
-}
-
-
-int GShare::getMissedPredictions() const {
-    return missPredictions;
-}
-
-int GShare::getTotalPredictions() const {
-    return totalPredictions;
 }
 
 void GShare::printTable() {

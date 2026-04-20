@@ -12,20 +12,19 @@
 typedef unsigned long long int uint64;
 
 class GShare {
-
+public:
     std::vector<bitCounter> table;
     unsigned globalHistory = 0;
 
     int totalPredictions = 0;
     int missPredictions = 0;
 
-    int m;
-    int n;
+    int m = 0;
+    int n = 0;
 
 
-    uint64 generateTableIndex(uint64 addr) const;
     void generateTable(int indexBits);
-    void simulatePrediction(uint64 addr,CounterPredictions isTaken);
+
 
     void printTable();
 
@@ -38,15 +37,15 @@ class GShare {
         return mask;
     }
 
-public:
-    GShare(int argc, char *argv[]);
 
+    GShare();
 
+    uint64 generateTableIndex(uint64 addr) const;
 
-    int getTotalPredictions() const;
-    int getMissedPredictions() const;
+    void simulatePrediction(uint64 addr, CounterPredictions isTaken);
+
+    void startSimulation(int argc, char *argv[]);
 };
-
 
 
 #endif //CODINGPROJECT_GSHARE_H

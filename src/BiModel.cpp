@@ -10,7 +10,17 @@
 #include <iostream>
 
 
-BiModel::BiModel(int argc, char *argv[]) {
+BiModel::BiModel() {
+    //do nothing
+}
+
+void BiModel::startSimulation(int argc, char *argv[]) {
+    if (argc <= 3) {
+        std::perror("ERROR - NOT ENOUGH ARGUMENTS");
+        exit(EXIT_FAILURE);
+    }
+
+
     // get arg vals
     // argv[0] is not needed
     m = atoi(argv[2]);

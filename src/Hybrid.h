@@ -5,20 +5,47 @@
 #ifndef CODINGPROJECT_BYBRID_H
 #define CODINGPROJECT_BYBRID_H
 
+#include <vector>
+
+#include "bitCounter.h"
+
+typedef unsigned long long int uint64;
+
 
 
 
 class Hybrid {
+public:
+    std::vector<bitCounter> table;
+
+    int totalPredictions = 0;
+    int missPredictions = 0;
+
+    int k = 0;
+
+    void generateTable(int indexBits);
 
 
+    void printTable();
 
-    public:
-    Hybrid(int argc, char *argv[]);
+    static uint64 generateBitMask(int bits) {
+        uint64 mask = 0;
+        for (int i = 0; i < bits; ++i) {
+            mask <<= 1;
+            mask |= 1;
+        }
+        return mask;
+    }
 
 
+    Hybrid();
 
+    void startSimulation(int argc, char *argv[]);
+
+    void simulatePrediction(uint64 addr, CounterPredictions isTaken);
+
+    uint64 generateTableIndex(uint64 addr) const;
 };
-
 
 
 #endif //CODINGPROJECT_BYBRID_H

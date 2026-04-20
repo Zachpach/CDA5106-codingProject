@@ -13,19 +13,13 @@
 typedef unsigned long long int uint64;
 
 class BiModel {
-
+public:
     std::vector<bitCounter> table;
 
     int totalPredictions = 0;
     int missPredictions = 0;
 
-    int m;
-
-    uint64 generateTableIndex(uint64 addr) const;
-    void generateTable(int indexBits);
-    void simulatePrediction(uint64 addr,CounterPredictions isTaken);
-
-    void printTable();
+    int m = 0;
 
 
     static uint64 generateBitMask(int bits) {
@@ -37,14 +31,19 @@ class BiModel {
         return mask;
     }
 
-    public:
-    BiModel(int argc, char *argv[]);
 
+    BiModel();
 
-    int getTotalPredictions() const;
-    int getMissedPredictions() const;
+    void startSimulation(int argc, char *argv[]);
+
+    void simulatePrediction(uint64 addr, CounterPredictions isTaken);
+
+    uint64 generateTableIndex(uint64 addr) const;
+
+    void generateTable(int indexBits);
+
+    void printTable();
 };
-
 
 
 #endif //CODINGPROJECT_BIMODEL_H

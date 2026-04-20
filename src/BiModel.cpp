@@ -23,11 +23,11 @@ void BiModel::startSimulation(int argc, char *argv[]) {
 
     // get arg vals
     // argv[0] is not needed
-    // m = atoi(argv[2]);
-    // std::string trace = argv[3];
-    //
-    // std::cout << "m = " << m << std::endl;
-    // std::cout << "trace = " << trace << std::endl;
+    m = atoi(argv[2]);
+    std::string trace = argv[3];
+
+    std::cout << "m = " << m << std::endl;
+    std::cout << "trace = " << trace << std::endl;
 
     // sets up table
     generateTable(m);

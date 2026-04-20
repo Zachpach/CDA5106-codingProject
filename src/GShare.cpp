@@ -17,7 +17,6 @@ GShare::GShare() {
 }
 
 void GShare::startSimulation(int argc, char *argv[]) {
-
     if (argc <= 4) {
         std::perror("ERROR - NOT ENOUGH ARGUMENTS");
         exit(EXIT_FAILURE);
@@ -79,6 +78,10 @@ void GShare::simulatePrediction(uint64 addr, CounterPredictions isTaken) {
         missPredictions++;
     }
 
+    updateGlobalHistory(isTaken);
+}
+
+void GShare::updateGlobalHistory(CounterPredictions isTaken) {
     globalHistory >>= 1;
     globalHistory |= (isTaken << n) >> 1;
 }
@@ -92,7 +95,7 @@ uint64 GShare::generateTableIndex(uint64 addr) const {
     uint64 NChunk = addrNChunk ^ globalHistory;
 
     // m-n chunk
-    uint64 M_NChunk = addr & (generateBitMask(m-n) << n);
+    uint64 M_NChunk = addr & (generateBitMask(m - n) << n);
 
     uint64 tbIndex = M_NChunk | NChunk;
 

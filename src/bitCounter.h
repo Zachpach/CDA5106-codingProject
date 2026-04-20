@@ -13,8 +13,7 @@ enum CounterPredictions {
 
 
 class bitCounter {
-
-    private:
+public:
     int value;
     int maxValue;
 
@@ -22,8 +21,9 @@ class bitCounter {
 
     void decrement();
 
-    public:
     bitCounter(int bits);
+
+    bitCounter(int bits, int startValue);
 
     int getValue() const;
 
@@ -36,7 +36,6 @@ class bitCounter {
      */
     bool compareActual(CounterPredictions actual);
 };
-
 
 
 #endif //CODINGPROJECT_BITCOUNTER_H

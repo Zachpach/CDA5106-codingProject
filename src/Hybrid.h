@@ -7,7 +7,9 @@
 
 #include <vector>
 
+#include "BiModel.h"
 #include "bitCounter.h"
+#include "GShare.h"
 
 typedef unsigned long long int uint64;
 
@@ -17,6 +19,9 @@ typedef unsigned long long int uint64;
 class Hybrid {
 public:
     std::vector<bitCounter> table;
+
+    GShare gShare;
+    BiModel biModel;
 
     int totalPredictions = 0;
     int missPredictions = 0;

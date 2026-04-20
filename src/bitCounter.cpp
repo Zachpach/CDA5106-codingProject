@@ -11,6 +11,11 @@ bitCounter::bitCounter(int bits) {
     value = maxValue / 2 + 1;
 }
 
+bitCounter::bitCounter(int bits, int startValue) {
+    maxValue = (1 << bits) - 1;
+    value = startValue;
+}
+
 int bitCounter::getValue() const {
     return value;
 }

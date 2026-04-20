@@ -44,6 +44,8 @@ public:
 
     void simulatePrediction(uint64 addr, CounterPredictions isTaken);
 
+    void updateGlobalHistory(CounterPredictions isTaken);
+
     void startSimulation(int argc, char *argv[]);
 };
 

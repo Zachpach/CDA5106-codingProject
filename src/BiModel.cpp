@@ -59,7 +59,7 @@ void BiModel::startSimulation(int argc, char *argv[]) {
     std::cout << "number of mispredictions:     " << missPredictions << std::endl;
     std::cout << std::fixed << std::setprecision(2);
     std::cout << "misprediction rate:       " << missPredictionRate << "%" << std::endl;
-    std::cout << "FINAL GSHARE CONTENTS" << std::endl;
+    std::cout << "FINAL BIMODAL CONTENTS" << std::endl;
 
     printTable();
 }

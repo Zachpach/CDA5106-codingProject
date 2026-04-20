@@ -27,10 +27,10 @@ void GShare::startSimulation(int argc, char *argv[]) {
     m = atoi(argv[2]);
     n = atoi(argv[3]);
     std::string trace = argv[4];
-
-    std::cout << "m = " << m << std::endl;
-    std::cout << "n = " << n << std::endl;
-    std::cout << "trace = " << trace << std::endl;
+    //
+    // std::cout << "m = " << m << std::endl;
+    // std::cout << "n = " << n << std::endl;
+    // std::cout << "trace = " << trace << std::endl;
 
     if (m < n) {
         std::cerr << "ERROR - INVALID INPUT [N can not be greater than M]\n" << std::endl;

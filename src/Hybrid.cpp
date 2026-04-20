@@ -28,11 +28,11 @@ void Hybrid::startSimulation(int argc, char *argv[]) {
     int m2 = atoi(argv[5]);     // Table bits for Bimodel
     std::string trace = argv[6];
 
-    std::cout << "k = " << k << std::endl;
-    std::cout << "m1 = " << m1 << std::endl;
-    std::cout << "n = " << n << std::endl;
-    std::cout << "m2 = " << m2 << std::endl;
-    std::cout << "trace = " << trace << std::endl;
+    // std::cout << "k = " << k << std::endl;
+    // std::cout << "m1 = " << m1 << std::endl;
+    // std::cout << "n = " << n << std::endl;
+    // std::cout << "m2 = " << m2 << std::endl;
+    // std::cout << "trace = " << trace << std::endl;
 
     // create chooser table
     generateTable(k);
